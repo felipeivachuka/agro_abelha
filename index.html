@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BeeLife — O Mundo das Abelhas | Projeto Agrinho 2026 sobre apicultura sustentável, produção de mel e preservação ambiental.">
+  <title>BeeLife — O Mundo das Abelhas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header" id="inicio">
+    <div class="nav-wrapper">
+      <a href="#inicio" class="brand">🐝 BeeLife</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menu">☰</button>
+      <nav class="main-nav" id="mainNav">
+        <a href="#inicio">Início</a>
+        <a href="#jogo">Jogo</a>
+        <a href="#producao">Produção do mel</a>
+        <a href="#usos">Usos do mel</a>
+        <a href="#propolis">Própolis</a>
+        <a href="#mercado">Mercado</a>
+        <a href="#sustentabilidade">Sustentabilidade</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#sobre">Sobre</a>
+      </nav>
+    </div>
+
+    <section class="hero">
+      <div class="hero-content">
+        <p class="hero-tag">Concurso Agrinho 2026 • Programação Front-End</p>
+        <h1>BeeLife — O Mundo das Abelhas</h1>
+        <h2>Produção sustentável do mel, preservação das abelhas e equilíbrio entre campo e meio ambiente.</h2>
+        <p>
+          Ajude as abelhas a produzirem mel de forma sustentável, protegendo a natureza e mostrando
+          como o campo depende do equilíbrio ambiental.
+        </p>
+        <div class="hero-actions">
+          <a href="#jogo" class="btn btn-primary">Começar jornada</a>
+          <a href="#producao" class="btn btn-secondary">Conhecer o mel</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="flower flower-1">🌼</div>
+        <div class="flower flower-2">🌸</div>
+        <div class="flower flower-3">🌻</div>
+        <div class="hive">🍯</div>
+        <div class="bee bee-fly">🐝</div>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section class="section" id="importancia">
+      <div class="section-title">
+        <h2>Por que as abelhas importam?</h2>
+        <p>Elas conectam produção agrícola, biodiversidade e saúde dos ecossistemas.</p>
+      </div>
+      <div class="grid cards-4">
+        <article class="card info-card">
+          <h3>Polinização</h3>
+          <p>As abelhas transportam pólen entre flores, permitindo a formação de frutos e sementes.</p>
+        </article>
+        <article class="card info-card">
+          <h3>Biodiversidade</h3>
+          <p>Ao visitar diferentes plantas, elas ajudam a manter a variedade de espécies vegetais.</p>
+        </article>
+        <article class="card info-card">
+          <h3>Produção de alimentos</h3>
+          <p>Grande parte do que chega à mesa depende da polinização para ter boa produtividade.</p>
+        </article>
+        <article class="card info-card">
+          <h3>Equilíbrio ambiental</h3>
+          <p>Abelhas são sensíveis a agrotóxicos e à falta de água limpa, servindo como bioindicadoras.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section game-section" id="jogo">
+      <div class="section-title">
+        <h2>BeeLife: Missão Polinização</h2>
+        <p>Controle a abelha, colete néctar, evite pesticidas e transforme recursos em mel na colmeia.</p>
+      </div>
+
+      <div class="game-shell">
+        <article class="card arcade-panel">
+          <div class="arcade-top">
+            <h3>Mini game principal</h3>
+            <div class="arcade-actions">
+              <button class="btn btn-primary" id="btnIniciarJogo">Iniciar jogo</button>
+              <button class="btn btn-secondary" id="btnPausarJogo">Pausar</button>
+              <button class="btn btn-secondary" id="btnReiniciarJogo">Reiniciar</button>
+              <button class="btn btn-secondary" id="btnInstrucoesJogo">Ver instruções</button>
+            </div>
+          </div>
+
+          <div id="instrucoesJogo" class="instructions-box hidden">
+            <p><strong>Objetivo:</strong> coletar néctar nas flores, evitar pesticidas e voltar para a colmeia para produzir mel.</p>
+            <ul>
+              <li>Use setas do teclado ou WASD para mover.</li>
+              <li>No celular, use os botões direcionais.</li>
+              <li>Flores nativas aumentam biodiversidade e sustentabilidade.</li>
+              <li>Agora existem mais ameaças: veneno extra e praga invasora.</li>
+              <li>Pesticidas causam impacto negativo forte na colmeia.</li>
+              <li>O jogo dura 40 segundos.</li>
+            </ul>
+          </div>
+
+          <div class="playfield-frame">
+            <div id="areaJogo" class="playfield" tabindex="0" aria-label="Área do mini game BeeLife">
+              <div id="elementoAbelha" class="entity bee" aria-hidden="true">🐝</div>
+              <div id="elementoFlorComum" class="entity flower-common" aria-hidden="true">🌼</div>
+              <div id="elementoFlorNativa" class="entity flower-native" aria-hidden="true">🌸</div>
+              <div id="elementoPesticida" class="entity pesticide" aria-hidden="true">☣️</div>
+              <div id="elementoPesticida2" class="entity pesticide" aria-hidden="true">☠️</div>
+              <div id="elementoPraga" class="entity pest-swarm" aria-hidden="true">🪰</div>
+              <div id="elementoAgua" class="entity water" aria-hidden="true">💧</div>
+              <div id="elementoColmeia" class="entity hive" aria-hidden="true">🍯</div>
+              <div id="camadaEfeitos" class="effects-layer" aria-hidden="true"></div>
+              <div id="overlayFinal" class="game-overlay hidden"></div>
+            </div>
+          </div>
+
+          <div class="touch-controls" id="controlesTouch" aria-label="Controles para celular">
+            <button class="touch-btn" data-dir="up">↑</button>
+            <div class="touch-row">
+              <button class="touch-btn" data-dir="left">←</button>
+              <button class="touch-btn" data-dir="down">↓</button>
+              <button class="touch-btn" data-dir="right">→</button>
+            </div>
+          </div>
+
+          <p id="mensagemNarrativa" class="game-narrative" aria-live="polite">
+            A missão está pronta. Clique em iniciar jogo e ajude as abelhas a equilibrar produção e meio ambiente.
+          </p>
+        </article>
+
+        <article class="card hud-panel">
+          <h3>Painel da Missão</h3>
+          <div class="hud-grid">
+            <p>⏱️ Tempo restante: <strong id="tempoRestante">40</strong>s</p>
+            <p>⭐ Pontuação: <strong id="pontuacaoTotal">0</strong></p>
+            <p>💧 Néctar: <strong id="nectarAtual">0</strong></p>
+            <p>🍯 Mel produzido: <strong id="melProduzido">0</strong></p>
+          </div>
+
+          <div class="metric">
+            <label>Energia <span id="energiaValor">100</span>%</label>
+            <div class="progress"><div id="barraEnergia" class="fill energy"></div></div>
+          </div>
+
+          <div class="metric">
+            <label>Biodiversidade <span id="bioValor">100</span>%</label>
+            <div class="progress"><div id="barraBiodiversidade" class="fill bio"></div></div>
+          </div>
+
+          <div class="metric">
+            <label>Sustentabilidade <span id="sustValor">100</span>%</label>
+            <div class="progress"><div id="barraSustentabilidade" class="fill sust"></div></div>
+          </div>
+
+          <div class="legend-box">
+            <p>🌼 Flor comum: néctar e pontos</p>
+            <p>🌸 Flor nativa: mais néctar + biodiversidade</p>
+            <p>☣️☠️ Pesticidas: drenam energia e equilíbrio</p>
+            <p>🪰 Praga invasora: perseguição com dano contínuo</p>
+            <p>💧 Água limpa: recupera energia e sustentabilidade</p>
+            <p>🍯 Colmeia: transforma néctar em mel</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="producao">
+      <div class="section-title">
+        <h2>Como o mel é produzido?</h2>
+        <p>Uma linha do tempo simples do processo real da produção de mel.</p>
+      </div>
+
+      <div class="timeline">
+        <article class="card timeline-card"><span>1</span><h3>Visita às flores</h3><p>As abelhas exploram flores ricas em néctar e pólen.</p></article>
+        <article class="card timeline-card"><span>2</span><h3>Coleta de néctar</h3><p>O néctar é armazenado no papo melífero da abelha.</p></article>
+        <article class="card timeline-card"><span>3</span><h3>Retorno à colmeia</h3><p>O néctar é levado para a colmeia e compartilhado com outras operárias.</p></article>
+        <article class="card timeline-card"><span>4</span><h3>Transformação</h3><p>Enzimas naturais e ventilação transformam o néctar em mel.</p></article>
+        <article class="card timeline-card"><span>5</span><h3>Armazenamento</h3><p>O mel é guardado nos favos e protegido com cera.</p></article>
+        <article class="card timeline-card"><span>6</span><h3>Coleta responsável</h3><p>O apicultor retira o excesso sem comprometer o alimento das abelhas.</p></article>
+        <article class="card timeline-card"><span>7</span><h3>Envase e mercado</h3><p>O mel é filtrado, envasado e chega ao consumidor com qualidade.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="usos">
+      <div class="section-title">
+        <h2>Onde o mel é usado?</h2>
+        <p>Clique nos cards e descubra aplicações do mel no dia a dia.</p>
+      </div>
+
+      <div class="grid cards-5" id="cardsUsos">
+        <article class="card uso-card" data-uso="alimentacao">
+          <h3>🍞 Alimentação</h3>
+          <p>Pães, bolos, chás e iogurtes.</p>
+        </article>
+        <article class="card uso-card" data-uso="saude">
+          <h3>💚 Saúde e bem-estar</h3>
+          <p>Xaropes, garganta e energia natural.</p>
+        </article>
+        <article class="card uso-card" data-uso="cosmeticos">
+          <h3>🧴 Cosméticos</h3>
+          <p>Sabonetes, shampoos e hidratantes.</p>
+        </article>
+        <article class="card uso-card" data-uso="culinaria">
+          <h3>🍽️ Culinária artesanal</h3>
+          <p>Molhos, sobremesas e bebidas.</p>
+        </article>
+        <article class="card uso-card" data-uso="naturais">
+          <h3>🌿 Produtos naturais</h3>
+          <p>Balas de mel, extratos e compostos.</p>
+        </article>
+      </div>
+
+      <article class="card detail-card" id="detalheUso" aria-live="polite">
+        <h3>Selecione um card</h3>
+        <p>Escolha uma categoria para visualizar mais informações sobre o uso do mel.</p>
+      </article>
+    </section>
+
+    <section class="section" id="propolis">
+      <div class="section-title">
+        <h2>Própolis: defesa natural da colmeia</h2>
+        <p>Conheça esse produto de alto valor para a colmeia e para a sociedade.</p>
+      </div>
+
+      <div class="grid cards-4">
+        <article class="card info-card"><h3>Proteção da colmeia</h3><p>O própolis ajuda a vedar frestas e inibir microrganismos no interior da colmeia.</p></article>
+        <article class="card info-card"><h3>Uso na saúde</h3><p>É usado em extratos e produtos de cuidado, sempre com orientação adequada.</p></article>
+        <article class="card info-card"><h3>Uso em cosméticos</h3><p>Pode compor fórmulas de sabonetes, cremes e loções por suas propriedades naturais.</p></article>
+        <article class="card info-card"><h3>Valor agregado</h3><p>Costuma ter maior valor por unidade quando comparado ao mel comum.</p></article>
+      </div>
+
+      <div class="compare-box">
+        <article class="card compare-card">
+          <h3>Mel</h3>
+          <ul>
+            <li>Alimento energético natural.</li>
+            <li>Muito usado na alimentação e na indústria.</li>
+          </ul>
+        </article>
+        <article class="card compare-card">
+          <h3>Própolis</h3>
+          <ul>
+            <li>Resina processada pelas abelhas.</li>
+            <li>Usado em extratos, saúde e cosméticos.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="mercado">
+      <div class="section-title">
+        <h2>Mercado do mel e da apicultura</h2>
+        <p>
+          Valores abaixo são estimativas de mercado e podem variar por região, qualidade,
+          certificações e época do ano.
+        </p>
+      </div>
+
+      <div class="grid cards-5 market-grid">
+        <article class="card"><h3>Mel puro</h3><p>Valor médio por kg pode variar bastante conforme origem e qualidade.</p></article>
+        <article class="card"><h3>Própolis</h3><p>Produto de maior valor agregado, muito buscado em nichos de saúde e cosméticos.</p></article>
+        <article class="card"><h3>Cera de abelha</h3><p>Usada em velas, cosméticos, artesanato e aplicações técnicas.</p></article>
+        <article class="card"><h3>Geleia real</h3><p>Produto premium, com alto valor comercial em mercados especializados.</p></article>
+        <article class="card"><h3>Pólen apícola</h3><p>Usado em produtos naturais, suplementos e alimentação funcional.</p></article>
+      </div>
+
+      <article class="card simulator-card">
+        <h3>Mini simulador econômico</h3>
+        <div class="simulator-grid">
+          <label for="kgMel">Quantidade de mel (kg)</label>
+          <input type="number" id="kgMel" min="0" step="0.1" placeholder="Ex.: 50">
+
+          <label for="precoMel">Preço médio do mel por kg (R$)</label>
+          <input type="number" id="precoMel" min="0" step="0.01" placeholder="Ex.: 35">
+
+          <label for="qtdPropolis">Quantidade de própolis (unidades/frascos)</label>
+          <input type="number" id="qtdPropolis" min="0" step="1" placeholder="Ex.: 20">
+
+          <label for="precoPropolis">Preço médio por unidade de própolis (R$)</label>
+          <input type="number" id="precoPropolis" min="0" step="0.01" placeholder="Ex.: 18">
+        </div>
+
+        <div class="simulator-actions">
+          <button class="btn btn-primary" id="calcularReceita">Calcular receita</button>
+          <button class="btn btn-secondary" id="limparSimulador">Limpar</button>
+        </div>
+
+        <div id="resultadoSimulador" class="result-box" aria-live="polite"></div>
+      </article>
+    </section>
+
+    <section class="section" id="sustentabilidade">
+      <div class="section-title">
+        <h2>Sustentabilidade na apicultura</h2>
+        <p>Boas práticas para manter colmeias saudáveis e produção responsável.</p>
+      </div>
+
+      <div class="sust-list">
+        <article class="card sust-item">🌼 Preservar flores nativas para oferta contínua de alimento.</article>
+        <article class="card sust-item">🚫 Evitar uso exagerado de agrotóxicos.</article>
+        <article class="card sust-item">💧 Manter água limpa disponível perto dos apiários.</article>
+        <article class="card sust-item">🌳 Proteger matas, nascentes e corredores ecológicos.</article>
+        <article class="card sust-item">🍯 Realizar coleta responsável do mel.</article>
+        <article class="card sust-item">⏳ Respeitar o tempo natural das abelhas.</article>
+        <article class="card sust-item">🌿 Diversificar plantas ao redor da colmeia.</article>
+        <article class="card sust-item">📡 Usar tecnologia para monitorar colmeias com cuidado.</article>
+      </div>
+    </section>
+
+    <section class="section" id="quiz">
+      <div class="section-title">
+        <h2>Quiz final</h2>
+        <p>Teste seus conhecimentos sobre abelhas, mel e sustentabilidade.</p>
+      </div>
+
+      <article class="card quiz-card">
+        <p class="quiz-progress">Pergunta <span id="quizAtual">1</span> de <span id="quizTotal">6</span></p>
+        <h3 id="quizPergunta">Carregando pergunta...</h3>
+        <div id="quizOpcoes" class="quiz-options"></div>
+        <div class="quiz-controls">
+          <button class="btn btn-primary" id="proximaPergunta">Próxima</button>
+          <button class="btn btn-secondary" id="reiniciarQuiz">Reiniciar quiz</button>
+        </div>
+        <div id="resultadoQuiz" class="result-box hidden" aria-live="polite"></div>
+      </article>
+    </section>
+
+    <section class="section" id="sobre">
+      <div class="section-title">
+        <h2>Sobre o projeto</h2>
+        <p>Informações do trabalho para o Concurso Agrinho 2026.</p>
+      </div>
+
+      <article class="card about-card">
+        <p><strong>Aluno:</strong> Felipe Ivachuka</p>
+        <p><strong>Escola:</strong> Colégio Imperatriz Teresa Cristina</p>
+        <p><strong>Cidade:</strong> Cândido de Abreu - PR</p>
+        <p><strong>Professor orientador:</strong> Vinicius Ivachuka</p>
+        <p><strong>Concurso:</strong> Agrinho 2026</p>
+        <p><strong>Subcategoria:</strong> Programação Front-End</p>
+        <p><strong>Tecnologias:</strong> HTML, CSS e JavaScript puro</p>
+        <p>
+          Este projeto foi desenvolvido com o objetivo de mostrar como a produção do mel pode estar ligada
+          à sustentabilidade, à preservação ambiental e à valorização do campo. Por meio de um jogo educativo
+          e de informações interativas, o site apresenta a importância das abelhas para a agricultura,
+          para a biodiversidade e para a economia local.
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>BeeLife — O Mundo das Abelhas • Agrinho 2026</p>
+    <p>Felipe Ivachuka • Colégio Imperatriz Teresa Cristina • Cândido de Abreu - PR</p>
+    <p>Professor orientador: Vinicius Ivachuka</p>
+  </footer>
+
+  <button id="backToTop" class="back-to-top" aria-label="Voltar ao topo">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
